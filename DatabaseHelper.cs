@@ -97,5 +97,28 @@ namespace Lab11
             }
             return samples;
         }
+
+        public static void UpdateSample(Probka sample)
+        {
+            using (var connection = new Microsoft.Data.Sqlite.SqliteConnection(ConnectionString))
+            {
+                connection.Open();
+                string updateQuery = @"
+            UPDATE Probek 
+            SET Name = $name, Type = $type, CollectionDate = $date, Description = $desc 
+            WHERE Id = $id;";
+
+                using (var command = new Microsoft.Data.Sqlite.SqliteCommand(updateQuery, connection))
+                {
+                    command.Parameters.AddWithValue("$id", sample.Id);
+                    command.Parameters.AddWithValue("$name", sample.Name);
+                    command.Parameters.AddWithValue("$type", sample.Type);
+                    command.Parameters.AddWithValue("$date", sample.CollectionDate.ToString("yyyy-MM-dd"));
+                    command.Parameters.AddWithValue("$desc", (object)sample.Description ?? DBNull.Value);
+
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
     }
 }

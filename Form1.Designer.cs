@@ -32,7 +32,6 @@
             txtName = new TextBox();
             cmbType = new ComboBox();
             dtpCollectionDate = new DateTimePicker();
-            txtDescription = new TextBox();
             btnAppend = new Button();
             btnSave = new Button();
             txtSearch = new TextBox();
@@ -41,6 +40,7 @@
             picQrCode = new PictureBox();
             btnExportPng = new Button();
             btnPrint = new Button();
+            txtDescription = new TextBox();
             ((System.ComponentModel.ISupportInitialize)picQrCode).BeginInit();
             SuspendLayout();
             // 
@@ -78,15 +78,6 @@
             dtpCollectionDate.Size = new Size(150, 27);
             dtpCollectionDate.TabIndex = 4;
             // 
-            // txtDescription
-            // 
-            txtDescription.Location = new Point(40, 341);
-            txtDescription.Multiline = true;
-            txtDescription.Name = "txtDescription";
-            txtDescription.ScrollBars = ScrollBars.Vertical;
-            txtDescription.Size = new Size(151, 27);
-            txtDescription.TabIndex = 5;
-            // 
             // btnAppend
             // 
             btnAppend.Location = new Point(160, 421);
@@ -105,6 +96,7 @@
             btnSave.TabIndex = 7;
             btnSave.Text = "Zapisz zmiany";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // txtSearch
             // 
@@ -113,6 +105,7 @@
             txtSearch.PlaceholderText = "Szukaj po nazwie lub ID...";
             txtSearch.Size = new Size(208, 27);
             txtSearch.TabIndex = 8;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // cmbFilterType
             // 
@@ -123,6 +116,7 @@
             cmbFilterType.Name = "cmbFilterType";
             cmbFilterType.Size = new Size(208, 28);
             cmbFilterType.TabIndex = 9;
+            cmbFilterType.SelectedIndexChanged += cmbFilterType_SelectedIndexChanged;
             // 
             // listBoxSamples
             // 
@@ -131,6 +125,7 @@
             listBoxSamples.Name = "listBoxSamples";
             listBoxSamples.Size = new Size(208, 124);
             listBoxSamples.TabIndex = 10;
+            listBoxSamples.SelectedIndexChanged += listBoxSamples_SelectedIndexChanged;
             // 
             // picQrCode
             // 
@@ -150,6 +145,7 @@
             btnExportPng.TabIndex = 12;
             btnExportPng.Text = "Eksportuj do PNG";
             btnExportPng.UseVisualStyleBackColor = true;
+            btnExportPng.Click += btnExportPng_Click;
             // 
             // btnPrint
             // 
@@ -159,12 +155,22 @@
             btnPrint.TabIndex = 13;
             btnPrint.Text = "Drukuj etykietę";
             btnPrint.UseVisualStyleBackColor = true;
+            btnPrint.Click += btnPrint_Click;
+            // 
+            // txtDescription
+            // 
+            txtDescription.Location = new Point(41, 333);
+            txtDescription.Multiline = true;
+            txtDescription.Name = "txtDescription";
+            txtDescription.Size = new Size(150, 58);
+            txtDescription.TabIndex = 14;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(806, 495);
+            Controls.Add(txtDescription);
             Controls.Add(btnPrint);
             Controls.Add(btnExportPng);
             Controls.Add(picQrCode);
@@ -173,7 +179,6 @@
             Controls.Add(txtSearch);
             Controls.Add(btnSave);
             Controls.Add(btnAppend);
-            Controls.Add(txtDescription);
             Controls.Add(dtpCollectionDate);
             Controls.Add(cmbType);
             Controls.Add(txtName);
@@ -192,7 +197,6 @@
         private TextBox txtName;
         private ComboBox cmbType;
         private DateTimePicker dtpCollectionDate;
-        private TextBox txtDescription;
         private Button btnAppend;
         private Button btnSave;
         private TextBox txtSearch;
@@ -201,5 +205,6 @@
         private PictureBox picQrCode;
         private Button btnExportPng;
         private Button btnPrint;
+        private TextBox txtDescription;
     }
 }
